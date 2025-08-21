@@ -1,0 +1,144 @@
+#include<stdio.h> 
+#include<conio.h> 
+#include<stdlib.h> 
+#include<ctype.h> 
+#include<string.h> 
+int main () 
+{ 
+int i,num,ind; 
+char a[200],ag[100],y,n,Y,N,z[200],q[200]; 
+float n1,sing,mal,dub,aus,usa,b,c,d,e,f; 
+up: 
+clrscr(); 
+printf("\n\t TO DISPLAY INDIAN CURRENCY INTO MULTINATIONAL CURRENCY"); 
+printf("\n\t NAME: Sruthi    ENO:27374  COURSE:HDFD"); 
+printf("\n--------------------------------------------------------------------"); 
+ 
+aa: 
+printf("\nEnter the number between(1 to 5):"); 
+gets(a); 
+if(strlen(a)==0) 
+{ 
+printf("\nNull values are not accepted"); 
+goto aa; 
+} 
+for(i=0;i<strlen(a);i++) 
+{ 
+if(isdigit(a[i])) 
+{ 
+} 
+else 
+{ 
+printf("\nInput must be integer!!! "); 
+goto aa; 
+} 
+} 
+num=atoi(a); 
+zz: 
+printf("\nEnter contry price per in dollar:"); 
+gets(z); 
+if(strlen(z)==0) 
+{ 
+printf("\n Null values are not accpeted!!!"); 
+goto zz; 
+} 
+for(i=0;i<strlen(z);i++) 
+{ 
+if(isdigit(z[i])||z[i]==46) 
+{ 
+} 
+else 
+{ 
+printf("\nInput must be integer "); 
+goto zz; 
+} 
+} 
+n1=atof(z); 
+qq: 
+printf("\nEnter Indian currency(Rs):"); 
+gets(q); 
+if(strlen(q)==0) 
+{ 
+printf("\nNull values are not accepted!!!"); 
+goto qq; 
+} 
+if(strlen(q)>5) 
+{ 
+printf("\nRange must between 1 to 9999"); 
+goto qq; 
+} 
+for(i=0;i<strlen(q);i++) 
+{ 
+if(isdigit(q[i])) 
+{ 
+} 
+else 
+{ 
+printf("\nInput must be integer "); 
+goto qq; 
+} 
+} 
+ind=atoi(q); 
+b=ind/n1; 
+switch(num) 
+{ 
+case 1: 
+ 
+printf("\n---------------------------------------------------------"); 
+printf("\nIndian currency Rs.%d in singapore dollar=%.2f SD",ind,b); 
+printf("\n---------------------------------------------------------"); 
+break; 
+case 2: 
+c=ind/n1; 
+printf("\n---------------------------------------------------------"); 
+printf("\nIndian currency Rs.%d in malasiyan dollar=%.2f Ringgit",ind,c); 
+printf("\n---------------------------------------------------------"); 
+break; 
+case 3: 
+d=ind/n1; 
+printf("\n---------------------------------------------------------"); 
+printf("\nIndian currency Rs.%d in dubai dollar=%.2f Dirham",ind,d); 
+printf("\n---------------------------------------------------------"); 
+break; 
+case 4: 
+e=ind/n1; 
+printf("\n---------------------------------------------------------"); 
+printf("\nIndian currency Rs.%d in australian dollar=%.2f AUD",ind,e); 
+printf("\n---------------------------------------------------------"); 
+break; 
+case 5: 
+f=ind/n1; 
+printf("\n---------------------------------------------------------"); 
+printf("\nIndian currency Rs.%d in USA dollar=%.2f USD",ind,f); 
+printf("\n---------------------------------------------------------"); 
+break; 
+default: 
+printf("\nError,Enter your choice between 1 to 5"); 
+goto aa; 
+} 
+flushall(); 
+cc: 
+printf("\nDo You Want Run Again y/n: "); 
+gets(ag); 
+if(strlen(ag)==0) 
+{ 
+printf("null input not accepted."); 
+} 
+else if(strlen(ag)==1) 
+{ 
+if(ag[0]=='y'||ag[0]=='Y') 
+{ 
+goto up; 
+} 
+else if(ag[0]=='n'||ag[0]=='N') 
+{ 
+printf("Program ended."); 
+} 
+else 
+{ 
+printf("Invalid result."); 
+} 
+} 
+getch(); 
+return 0; 
+}
